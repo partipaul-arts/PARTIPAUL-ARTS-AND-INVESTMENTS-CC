@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Partipaul Arts & Investment CC | Healing Through Recycling</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --forest:    #1E3A2F;
+    --sage:      #4A7C59;
+    --moss:      #7BAA6A;
+    --terracotta:#C4612A;
+    --sand:      #F5EFE6;
+    --cream:     #FDFAF5;
+    --charcoal:  #2A2A2A;
+    --mid:       #6B6B6B;
+    --white:     #FFFFFF;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--charcoal); line-height: 1.6; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 6%;
+    background: rgba(30,58,47,0.97);
+    backdrop-filter: blur(8px);
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--sand); letter-spacing: 0.02em; line-height: 1.2; }
+  .nav-logo span { color: var(--moss); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: rgba(245,239,230,0.8); text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--moss); }
+  .nav-cta { background: var(--terracotta); color: var(--white) !important; padding: 0.5rem 1.2rem; border-radius: 2px; }
+  .nav-cta:hover { background: #a84f22 !important; }
+
+  #hero {
+    min-height: 100vh; background: var(--forest);
+    display: flex; align-items: center;
+    padding: 7rem 6% 5rem; position: relative; overflow: hidden;
+  }
+  #hero::before {
+    content: ''; position: absolute; right: -120px; top: 50%; transform: translateY(-50%);
+    width: 620px; height: 620px; border-radius: 50%;
+    border: 80px solid rgba(74,124,89,0.18); pointer-events: none;
+  }
+  #hero::after {
+    content: ''; position: absolute; right: 40px; top: 50%; transform: translateY(-50%);
+    width: 420px; height: 420px; border-radius: 50%;
+    border: 50px solid rgba(196,97,42,0.15); pointer-events: none;
+  }
+  .hero-inner { max-width: 700px; position: relative; z-index: 2; }
+  .hero-eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--moss); margin-bottom: 1.2rem; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 900; color: var(--sand); line-height: 1.05; margin-bottom: 1.5rem; }
+  .hero-title em { font-style: normal; color: var(--terracotta); }
+  .hero-sub { font-size: 1.1rem; color: rgba(245,239,230,0.75); max-width: 540px; margin-bottom: 2.5rem; font-weight: 300; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--terracotta); color: var(--white); padding: 0.85rem 2rem; border: none; border-radius: 2px; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.04em; text-decoration: none; cursor: pointer; transition: background 0.2s, transform 0.15s; display: inline-block; }
+  .btn-primary:hover { background: #a84f22; transform: translateY(-1px); }
+  .btn-outline { border: 1.5px solid rgba(245,239,230,0.4); color: var(--sand); padding: 0.85rem 2rem; border-radius: 2px; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.04em; text-decoration: none; transition: border-color 0.2s, background 0.2s; display: inline-block; }
+  .btn-outline:hover { border-color: var(--moss); background: rgba(74,124,89,0.1); }
+  .hero-founded { margin-top: 3.5rem; display: flex; gap: 2.5rem; }
+  .hero-stat .num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--moss); }
+  .hero-stat .lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(245,239,230,0.5); }
+
+  section { padding: 6rem 6%; }
+  .section-eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage); margin-bottom: 0.75rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 700; color: var(--forest); line-height: 1.15; margin-bottom: 1.25rem; }
+  .section-lead { font-size: 1.05rem; color: var(--mid); max-width: 640px; font-weight: 300; }
+  .divider { width: 48px; height: 3px; background: var(--terracotta); margin: 1.5rem 0 2.5rem; border-radius: 2px; }
+
+  #about { background: var(--cream); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; margin-top: 1rem; }
+  .about-text p { color: var(--mid); margin-bottom: 1rem; font-size: 0.97rem; line-height: 1.75; }
+  .vm-cards { display: flex; flex-direction: column; gap: 1.5rem; }
+  .vm-card { background: var(--forest); color: var(--sand); padding: 2rem; border-radius: 4px; position: relative; overflow: hidden; }
+  .vm-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--terracotta); }
+  .vm-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 0.75rem; color: var(--moss); }
+  .vm-card p { font-size: 0.88rem; line-height: 1.7; color: rgba(245,239,230,0.8); }
+
+  #services { background: var(--sand); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+  .service-card { background: var(--white); padding: 2rem 1.75rem; border-radius: 4px; border-bottom: 3px solid transparent; transition: border-color 0.25s, transform 0.2s, box-shadow 0.2s; }
+  .service-card:hover { border-color: var(--terracotta); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(30,58,47,0.09); }
+  .service-icon { width: 44px; height: 44px; background: rgba(74,124,89,0.12); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 1.25rem; }
+  .service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--forest); margin-bottom: 0.6rem; }
+  .service-card p { font-size: 0.87rem; color: var(--mid); line-height: 1.7; }
+
+  #values { background: var(--forest); }
+  #values .section-title { color: var(--sand); }
+  #values .section-eyebrow { color: var(--moss); }
+  .values-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+  .value-item { text-align: center; }
+  .value-item .icon { font-size: 2rem; margin-bottom: 0.75rem; display: block; }
+  .value-item h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--moss); margin-bottom: 0.4rem; }
+  .value-item p { font-size: 0.82rem; color: rgba(245,239,230,0.65); line-height: 1.6; }
+
+  #why { background: var(--cream); }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 1rem; }
+  .why-list { list-style: none; display: flex; flex-direction: column; gap: 0.85rem; margin-top: 1.5rem; }
+  .why-list li { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.95rem; color: var(--mid); }
+  .why-list li::before { content: '✓'; color: var(--sage); font-weight: 700; font-size: 1rem; flex-shrink: 0; margin-top: 0.05rem; }
+  .impact-box { background: var(--forest); color: var(--sand); padding: 2.5rem; border-radius: 4px; }
+  .impact-box h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--moss); margin-bottom: 1rem; }
+  .impact-box p { font-size: 0.92rem; line-height: 1.75; color: rgba(245,239,230,0.8); }
+  .impact-tagline { margin-top: 1.5rem; font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--terracotta); font-style: italic; }
+
+  #contact { background: var(--sand); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 2.5rem; }
+  .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .contact-item .ci-icon { width: 40px; height: 40px; background: var(--forest); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  .contact-item .ci-text h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--sage); margin-bottom: 0.2rem; }
+  .contact-item .ci-text p, .contact-item .ci-text a { font-size: 0.95rem; color: var(--charcoal); text-decoration: none; }
+  .contact-item .ci-text a:hover { color: var(--terracotta); }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-form input, .contact-form textarea { width: 100%; padding: 0.85rem 1rem; border: 1.5px solid rgba(30,58,47,0.2); border-radius: 2px; font-family: 'Inter', sans-serif; font-size: 0.9rem; background: var(--white); color: var(--charcoal); transition: border-color 0.2s; outline: none; }
+  .contact-form input:focus, .contact-form textarea:focus { border-color: var(--sage); }
+  .contact-form textarea { min-height: 130px; resize: vertical; }
+
+  footer { background: var(--charcoal); color: rgba(245,239,230,0.6); padding: 2.5rem 6%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.82rem; }
+  footer .foot-logo { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--sand); }
+  footer .foot-logo span { color: var(--moss); }
+  footer a { color: rgba(245,239,230,0.6); text-decoration: none; }
+  footer a:hover { color: var(--moss); }
+
+  @media (max-width: 900px) {
+    .about-grid, .why-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .values-list { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .values-list { grid-template-columns: 1fr 1fr; }
+    section { padding: 4rem 5%; }
+    .hero-founded { flex-direction: column; gap: 1.2rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Parti<span>paul</span><br><small style="font-size:0.65rem;font-family:Inter,sans-serif;letter-spacing:0.1em;color:rgba(245,239,230,0.5);font-weight:400;text-transform:uppercase;">Arts &amp; Investment CC</small></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#values">Values</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Windhoek, Namibia &nbsp;·&nbsp; Est. June 2023</p>
+    <h1 class="hero-title">Healing Through<br><em>Recycling</em></h1>
+    <p class="hero-sub">Transforming waste into art, creativity into healing, and communities into changemakers — one recycled piece at a time.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary">Explore Our Services</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-founded">
+      <div class="hero-stat"><div class="num">2023</div><div class="lbl">Year Founded</div></div>
+      <div class="hero-stat"><div class="num">6+</div><div class="lbl">Creative Services</div></div>
+      <div class="hero-stat"><div class="num">100%</div><div class="lbl">Recycled Materials</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <p class="section-eyebrow">Who We Are</p>
+  <h2 class="section-title">Art That Gives<br>Waste a New Life</h2>
+  <div class="divider"></div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Partipaul Arts and Investment CC, founded by <strong>Paulus Simaho Kanyanga</strong>, is a creative enterprise based in Goreangab Dam, Windhoek. We combine environmental conservation with artistic expression — believing that what others discard can become something beautiful and meaningful.</p>
+      <p>Through workshops and training programmes, we teach participants how to transform recycled materials into handmade jewelry, decorative crafts, paintings, canvas artwork, home décor, and creative gifts.</p>
+      <p>Our goal is to improve lives, encourage creativity, and contribute to a cleaner and healthier Namibia — one artwork at a time.</p>
+      <p style="margin-top:1.5rem;"><strong style="color:var(--forest);">Location:</strong> Green Mountain Road, Goreangab Dam, Windhoek, Namibia</p>
+    </div>
+    <div class="vm-cards">
+      <div class="vm-card">
+        <h3>Our Vision</h3>
+        <p>A world where discarded materials are transformed into beautiful works of art, empowering individuals to heal, express themselves creatively, and protect the environment.</p>
+      </div>
+      <div class="vm-card">
+        <h3>Our Mission</h3>
+        <p>Teaching people to create art, crafts, and jewelry from recycled materials — inspiring communities to reduce waste, develop valuable skills, and discover the healing power of art.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <p class="section-eyebrow">What We Offer</p>
+  <h2 class="section-title">Our Services</h2>
+  <div class="divider"></div>
+  <p class="section-lead">From hands-on workshops to custom commissions, every service is rooted in creativity, sustainability, and community impact.</p>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon">♻️</div><h3>Art &amp; Recycling Workshops</h3><p>Hands-on training sessions teaching participants how to create art and crafts using recycled materials.</p></div>
+    <div class="service-card"><div class="service-icon">💎</div><h3>Jewelry Making Classes</h3><p>Learn to transform discarded items into unique and beautiful jewelry pieces you can wear or sell.</p></div>
+    <div class="service-card"><div class="service-icon">🎨</div><h3>Visual Arts &amp; Painting</h3><p>Creative painting and drawing lessons for beginners and experienced artists alike.</p></div>
+    <div class="service-card"><div class="service-icon">🖼️</div><h3>Custom Canvas Art</h3><p>Personalised canvas paintings for homes, offices, schools, and special events.</p></div>
+    <div class="service-card"><div class="service-icon">🌍</div><h3>Community Outreach</h3><p>Educational programmes promoting environmental responsibility and creative recycling within communities.</p></div>
+    <div class="service-card"><div class="service-icon">🏫</div><h3>Corporate &amp; School Training</h3><p>Special workshops designed for schools, businesses, and organisations interested in sustainability and creativity.</p></div>
+  </div>
+</section>
+
+<section id="values">
+  <p class="section-eyebrow">What Drives Us</p>
+  <h2 class="section-title">Our Core Values</h2>
+  <div class="divider" style="background:var(--terracotta);"></div>
+  <div class="values-list">
+    <div class="value-item"><span class="icon">💡</span><h4>Creativity</h4><p>Innovative thinking and artistic expression in everything we do.</p></div>
+    <div class="value-item"><span class="icon">🌱</span><h4>Sustainability</h4><p>Responsible use of resources and environmental stewardship.</p></div>
+    <div class="value-item"><span class="icon">🌿</span><h4>Healing</h4><p>Art has the power to improve emotional well-being and personal growth.</p></div>
+    <div class="value-item"><span class="icon">🤝</span><h4>Community</h4><p>Together we inspire positive change and support one another.</p></div>
+    <div class="value-item"><span class="icon">⭐</span><h4>Empowerment</h4><p>Skills and opportunities that help individuals reach their full potential.</p></div>
+  </div>
+</section>
+
+<section id="why">
+  <p class="section-eyebrow">Why Partner With Us</p>
+  <h2 class="section-title">Choose Partipaul Arts</h2>
+  <div class="divider"></div>
+  <div class="why-grid">
+    <div>
+      <p class="section-lead">We are more than an arts business — we are a movement for change in Namibia's communities.</p>
+      <ul class="why-list">
+        <li>Environmentally friendly practices using 100% recycled materials</li>
+        <li>Professional art and craft training for all skill levels</li>
+        <li>Unique handmade recycled products — no two pieces are the same</li>
+        <li>Creative and supportive learning environment</li>
+        <li>Focus on personal growth and emotional well-being</li>
+        <li>Community-centred impact empowering youth and women</li>
+        <li>Locally rooted in Windhoek — proudly Namibian</li>
+      </ul>
+    </div>
+    <div class="impact-box">
+      <h3>Our Impact</h3>
+      <p>Every piece of recycled material we transform into art helps reduce waste, protect the environment, and inspire creativity in our communities. Through our work, we are building a future where art becomes a tool for healing, learning, and sustainable living.</p>
+      <p class="impact-tagline">Create. Heal. Recycle. Inspire.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <p class="section-eyebrow">Reach Out</p>
+  <h2 class="section-title">Get in Touch</h2>
+  <div class="divider"></div>
+  <p class="section-lead">Ready to join a workshop, commission a piece, or collaborate with us? We'd love to hear from you.</p>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="ci-icon">📞</div>
+        <div class="ci-text"><h4>Phone</h4><a href="tel:+264818379451">+264 81 837 9451</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">📍</div>
+        <div class="ci-text"><h4>Location</h4><p>Green Mountain Road, Goreangab Dam<br>Windhoek, Namibia</p></div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">📸</div>
+        <div class="ci-text"><h4>Instagram</h4><a href="https://instagram.com/parti_paul_art" target="_blank">@parti_paul_art</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">🎵</div>
+        <div class="ci-text"><h4>TikTok</h4><a href="https://tiktok.com/@partipaulart" target="_blank">@partipaulart</a></div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <input type="text" placeholder="Your Name" />
+      <input type="email" placeholder="Email Address" />
+      <input type="text" placeholder="Subject (e.g. Workshop Enquiry)" />
+      <textarea placeholder="Your message…"></textarea>
+      <button class="btn-primary" style="align-self:flex-start;border:none;cursor:pointer;">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="foot-logo">Parti<span>paul</span> Arts &amp; Investment CC</div>
+    <div style="margin-top:0.3rem;">© 2025 · Windhoek, Namibia · Est. June 2023</div>
+  </div>
+  <div style="text-align:right;">
+    <div>Owner: Paulus Simaho Kanyanga</div>
+    <div style="margin-top:0.3rem;">
+      <a href="https://instagram.com/parti_paul_art" target="_blank">Instagram</a>
+      &nbsp;·&nbsp;
+      <a href="https://tiktok.com/@partipaulart" target="_blank">TikTok</a>
+      &nbsp;·&nbsp;
+      <a href="tel:+264818379451">+264 81 837 9451</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
